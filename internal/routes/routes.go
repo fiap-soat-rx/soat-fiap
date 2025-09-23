@@ -4,6 +4,7 @@ import (
 	"net/http"
 
 	"soat-fiap/internal/adapters/primary/handlers"
+	"soat-fiap/internal/adapters/primary/middleware"
 
 	"github.com/gorilla/mux"
 )
@@ -26,7 +27,7 @@ func ConfigurarRotas(r *mux.Router, clienteHandler *handlers.ClienteHandler, pro
 	api.HandleFunc("/produtos/{id}", produtoHandler.AtualizarProduto).Methods(http.MethodPut)
 	api.HandleFunc("/produtos/{id}", produtoHandler.DeletarProduto).Methods(http.MethodDelete)
 
-	api.HandleFunc("/checkout", pedidoHandler.CheckoutPedido).Methods(http.MethodPost)
+	api.Handle("/checkout", middleware.JwtAuthMiddleware(http.HandlerFunc(pedidoHandler.CheckoutPedido))).Methods(http.MethodPost)
 	api.HandleFunc("/pedidos", pedidoHandler.ListarPedidos).Methods(http.MethodGet)
 	api.HandleFunc("/pedidos/{id}", pedidoHandler.BuscarPedidoPorID).Methods(http.MethodGet)
 	api.HandleFunc("/pedidos/{id}/status", pedidoHandler.AtualizarStatusPedido).Methods(http.MethodPatch)

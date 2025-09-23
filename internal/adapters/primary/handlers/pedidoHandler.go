@@ -61,7 +61,12 @@ func (h *PedidoHandler) CheckoutPedido(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	createdPedido, err := h.pedidoService.CriarPedido(r.Context(), pedido.ClienteID, pedido.Itens)
+	clienteID := pedido.ClienteID
+	if ctxID, ok := r.Context().Value(middleware.ContextKeyClienteID).(string); ok && ctxID != "" {
+		clienteID = ctxID
+	}
+
+	createdPedido, err := h.pedidoService.CriarPedido(r.Context(), clienteID, pedido.Itens)
 	if err != nil {
 		status, response := h.presenter.PresentError(err)
 		w.WriteHeader(status)
