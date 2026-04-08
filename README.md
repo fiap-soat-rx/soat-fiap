@@ -3,9 +3,7 @@
 ## 🏗️ Arquitetura
 
 ### **Visão Geral**
-Sistema de autoatendimento para lanchonete com arquitetura em microserviços, utilizando Google Cloud Platform (GCP) e Kubernetes.
 
-### **Componentes da Arquitetura**
 
 #### **1. API Gateway (Nginx Ingress)**
 - **Função**: Recebe requisições externas e roteia para os serviços
